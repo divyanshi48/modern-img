@@ -1,0 +1,13 @@
+[package]
+name = "bci-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "BCI encoder/decoder core (MVP)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+bci-spec = { path = "../bci-spec" }
+thiserror = "1"

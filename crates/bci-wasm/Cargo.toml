@@ -1,0 +1,20 @@
+[package]
+name = "bci-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "WASM bindings for BCI (.bci)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+# wasm_bindgen only used when targeting wasm32
+wasm-bindgen = { version = "0.2", optional = true }
+bci-core = { path = "../bci-core" }
+bci-spec = { path = "../bci-spec" }
+
+[features]
+# Enable when building for wasm32
+wasm = ["wasm-bindgen"]

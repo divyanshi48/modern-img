@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCI Logo Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .logo-container {
+            width: 400px;
+            height: 400px;
+            background-color: white;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 4px;
+            width: 240px;
+            height: 240px;
+            margin-bottom: 20px;
+        }
+        .logo-tile {
+            border-radius: 4px;
+            transition: all 0.5s ease;
+            animation: fadeIn 2s forwards;
+            opacity: 0;
+        }
+        .logo-text {
+            font-family: 'Arial', sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+        .logo-subtitle {
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        #downloadBtn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container" id="logoContainer">
+        <div class="logo-grid" id="logoGrid"></div>
+        <div class="logo-text">BCI</div>
+        <div class="logo-subtitle">Image Format</div>
+        <button id="downloadBtn">Download PNG</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoGrid = document.getElementById('logoGrid');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const logoContainer = document.getElementById('logoContainer');
+            
+            // Colors for the tiles
+            const colors = [
+                '#3498db', '#2ecc71', '#e74c3c', '#f39c12',
+                '#9b59b6', '#1abc9c', '#d35400', '#c0392b',
+                '#2980b9', '#27ae60', '#e67e22', '#8e44ad',
+                '#16a085', '#f1c40f', '#e84393', '#6c5ce7'
+            ];
+            
+            // Create tiles with delay
+            for (let i = 0; i < 16; i++) {
+                const tile = document.createElement('div');
+                tile.className = 'logo-tile';
+                tile.style.backgroundColor = colors[i];
+                tile.style.animationDelay = `${i * 0.1}s`;
+                logoGrid.appendChild(tile);
+            }
+            
+            // Download functionality
+            downloadBtn.addEventListener('click', () => {
+                html2canvas(logoContainer, {
+                    backgroundColor: null,
+                    scale: 2,
+                    logging: false,
+                    onclone: (clonedDoc) => {
+                        const btn = clonedDoc.getElementById('downloadBtn');
+                        if (btn) btn.style.display = 'none';
+                    }
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'bci-logo.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            });
+        });
+    </script>
+    
+    <!-- Include html2canvas library -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[package]
+name = "bci-spec"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "BCI bitstream spec types and serialization"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_repr = "0.1"
+bincode = "1"
+thiserror = "1"
+bitflags = { version = "2", features = ["serde"] }

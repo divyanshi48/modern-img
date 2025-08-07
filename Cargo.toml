@@ -1,0 +1,15 @@
+[workspace]
+members = [
+    "crates/bci-spec",
+    "crates/bci-core",
+    "crates/bci-cli",
+    "crates/bci-wasm",
+]
+resolver = "2"
+
+[workspace.package]
+authors = ["bci contributors"]
+edition = "2021"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://example.com/bci"
